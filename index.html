@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Adegbulugbe · Data Scientist, Analytics</title>
+<meta name="description" content="Victor Adegbulugbe, Data Scientist (Analytics). Customer, revenue and retention analytics with SQL, Python, Tableau and machine learning.">
+<meta property="og:title" content="Victor Adegbulugbe · Data Scientist, Analytics">
+<meta property="og:description" content="I turn customer data into revenue decisions.">
+<meta property="og:image" content="assets/victor.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#100d0b; --bg2:#14110e; --card:#1a1612; --card2:#201b16;
+  --line:rgba(243,237,230,.09); --line2:rgba(243,237,230,.16);
+  --ink:#F3EDE6; --ink2:#B9AFA4; --ink3:#8A8078;
+  --camel:#C9A57B; --amber:#C98A3E; --blue:#4F86D9; --go:#6FBF8E;
+  --serif:"Instrument Serif",Georgia,serif; --sans:Geist,Inter,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  --r:22px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(60% 50% at 85% -5%,rgba(201,165,123,.16),transparent 70%),radial-gradient(40% 40% at 0% 30%,rgba(79,134,217,.06),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:2}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.serif{font-family:var(--serif);font-weight:400}
+em{font-family:var(--serif);font-style:italic;color:var(--camel)}
+:focus-visible{outline:2px solid var(--camel);outline-offset:3px;border-radius:8px}
+
+/* nav */
+header{position:sticky;top:14px;z-index:20;margin-top:14px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 18px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(20,17,14,.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.show-sm{display:none}
+.logo b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--camel);color:#17130f;font-family:var(--serif);font-size:17px;font-weight:400}
+.links{display:flex;gap:4px}
+.links a{padding:8px 14px;border-radius:999px;color:var(--ink2);font-size:14px;transition:.2s}
+.links a:hover{color:var(--ink);background:rgba(243,237,230,.06)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:rgba(243,237,230,.32)}
+.btn.solid{background:var(--ink);color:#14110e;border-color:var(--ink)}
+.btn.solid:hover{background:#fff}
+.btn.camel{background:var(--camel);color:#17130f;border-color:var(--camel)}
+.btn svg{width:15px;height:15px}
+kbd{font-family:var(--mono);font-size:11px;padding:2px 6px;border-radius:6px;border:1px solid rgba(0,0,0,.25);opacity:.7}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;padding:96px 0 72px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(111,191,142,.06);font-size:13px;color:var(--ink2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--go);box-shadow:0 0 0 0 rgba(111,191,142,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(111,191,142,0)}100%{box-shadow:0 0 0 0 rgba(111,191,142,0)}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7vw,96px);line-height:.98;letter-spacing:-.02em;margin:26px 0 24px}
+.lede{font-size:19px;color:var(--ink2);max-width:560px;margin:0 0 34px;font-weight:300}
+.lede strong{color:var(--ink);font-weight:500}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--line2);background:#2a221b}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(.95) contrast(1.03)}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(16,13,11,.85))}
+.chip{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;padding:14px 16px;border-radius:16px;background:rgba(20,17,14,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2)}
+.chip .mono{font-size:10.5px}
+.chip p{margin:4px 0 0;font-size:15px;line-height:1.35}
+.chip p b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--camel)}
+.name-tag{position:absolute;top:16px;left:16px;z-index:2;padding:6px 12px;border-radius:999px;background:rgba(20,17,14,.6);backdrop-filter:blur(10px);font-size:12.5px;border:1px solid var(--line)}
+
+/* proof strip */
+.proof{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:var(--r);background:rgba(26,22,18,.6);overflow:hidden}
+.proof div{padding:22px 22px 20px;border-left:1px solid var(--line)}
+.proof div:first-child{border-left:0}
+.proof b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;letter-spacing:-.01em}
+.proof span{display:block;margin-top:8px;font-size:13px;color:var(--ink2);line-height:1.4}
+
+/* sections */
+section{padding:110px 0 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:34px}
+.sh h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,60px);line-height:1;letter-spacing:-.015em;margin:10px 0 0}
+.sh p{max-width:400px;color:var(--ink2);margin:0;font-size:15px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,rgba(32,27,22,.75),rgba(26,22,18,.6));position:relative;overflow:hidden}
+
+/* case study bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.b-intro{grid-column:span 5;padding:30px;display:flex;flex-direction:column}
+.b-intro h3{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.05;margin:12px 0 14px;letter-spacing:-.01em}
+.b-intro p{color:var(--ink2);margin:0 0 20px;font-size:15px}
+.q{padding:14px 16px;border-radius:14px;background:rgba(201,165,123,.07);border:1px solid rgba(201,165,123,.18);font-size:14.5px;color:var(--ink);margin-bottom:22px}
+.q span{color:var(--camel)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2)}
+.b-chart{grid-column:span 7;padding:26px 26px 18px}
+.b-line{grid-column:span 7;padding:26px 26px 18px}
+.b-find{grid-column:span 5;padding:28px}
+.ct{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:8px 12px;margin-bottom:6px}
+.ct h4{margin:0;font-size:16px;font-weight:500;letter-spacing:-.005em}
+.ct p{margin:2px 0 0;font-size:13px;color:var(--ink3)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.findings{list-style:none;margin:16px 0 0;padding:0;counter-reset:f}
+.findings li{counter-increment:f;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:14px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+.findings li:first-child{border-top:0}
+.findings li::before{content:"0" counter(f);font-family:var(--mono);font-size:11px;color:var(--camel);padding-top:3px}
+.findings b{color:var(--ink);font-weight:500}
+.flow{grid-column:span 12;padding:22px 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.step{padding:6px 22px;border-left:1px solid var(--line);position:relative}
+.step:first-child{border-left:0;padding-left:0}
+.step b{display:block;font-weight:500;font-size:14.5px;margin:6px 0 3px}
+.step span{font-size:13px;color:var(--ink3);line-height:1.45;display:block}
+.honest{grid-column:span 12;padding:22px 26px;display:flex;gap:18px;align-items:center;background:linear-gradient(90deg,rgba(79,134,217,.08),rgba(26,22,18,.6))}
+.honest .badge{flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:8px;border:1px solid rgba(79,134,217,.4);color:#9DBDF0}
+.honest p{margin:0;font-size:14.5px;color:var(--ink2)}
+.honest p b{color:var(--ink);font-weight:500}
+.row-links{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+
+/* projects */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.proj{padding:28px;display:flex;flex-direction:column}
+.proj h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;margin:10px 0 8px}
+.proj > p{color:var(--ink2);font-size:14.5px;margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.kpi{padding:12px 14px;border-radius:14px;background:rgba(243,237,230,.03);border:1px solid var(--line)}
+.kpi b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1}
+.kpi span{display:block;font-size:12px;color:var(--ink3);margin-top:6px;line-height:1.35}
+.proj .tags{margin-top:auto;padding-top:18px}
+
+/* charts */
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+svg.chart text{font-family:var(--sans);fill:var(--ink3);font-size:11px}
+svg.chart .lbl{fill:var(--ink2);font-size:11.5px}
+svg.chart .val{fill:var(--ink);font-size:11.5px;font-weight:500}
+svg.chart .grid{stroke:rgba(243,237,230,.07)}
+svg.chart .hit{fill:transparent;cursor:crosshair}
+.tip{position:fixed;z-index:60;pointer-events:none;padding:10px 12px;border-radius:12px;background:rgba(14,12,10,.94);border:1px solid var(--line2);font-size:12.5px;line-height:1.45;color:var(--ink);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;min-width:150px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.tip.on{opacity:1;transform:none}
+.tip .mono{font-size:10.5px;display:block;margin-bottom:4px}
+.tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+details.data{margin-top:8px}
+details.data summary{cursor:pointer;font-size:12px;color:var(--ink3);list-style:none}
+details.data summary::before{content:"＋ ";}
+details.data[open] summary::before{content:"－ ";}
+details.data table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;color:var(--ink2)}
+details.data td,details.data th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}
+details.data td:first-child,details.data th:first-child{text-align:left}
+
+/* experience */
+.xp{display:grid;grid-template-columns:280px 1fr;gap:0}
+.role{display:contents}
+.role .when{padding:30px 24px 30px 0;border-top:1px solid var(--line)}
+.role .when b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
+.role .when span{font-size:13px;color:var(--ink3)}
+.role .what{padding:30px 0;border-top:1px solid var(--line)}
+.role h3{margin:0 0 4px;font-size:20px;font-weight:500;letter-spacing:-.01em}
+.role .org{color:var(--camel);font-size:14.5px}
+.role ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.role li{position:relative;padding-left:20px;color:var(--ink2);font-size:15px}
+.role li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:1px;background:var(--camel)}
+.role li b{color:var(--ink);font-weight:500}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sk{padding:24px}
+.sk h4{margin:10px 0 14px;font-size:17px;font-weight:500}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sk li{font-size:13px;padding:6px 11px;border-radius:999px;background:rgba(243,237,230,.05);border:1px solid var(--line);color:var(--ink2)}
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.edu .card{padding:22px 24px}
+.edu b{display:block;font-weight:500;margin:8px 0 2px}
+.edu span{font-size:13.5px;color:var(--ink3)}
+
+/* contact */
+.contact{margin:110px 0 0;padding:72px 56px;text-align:center;border-radius:32px;border:1px solid var(--line2);
+  background:radial-gradient(80% 120% at 50% 0%,rgba(201,165,123,.18),rgba(26,22,18,.4) 60%)}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,88px);line-height:.98;margin:14px 0 18px;letter-spacing:-.02em}
+.contact p{color:var(--ink2);max-width:520px;margin:0 auto 30px}
+.contact .ctas{justify-content:center}
+footer{padding:44px 0 60px;display:flex;justify-content:space-between;color:var(--ink3);font-size:13px}
+
+/* quick view drawer */
+.qv-bg{position:fixed;inset:0;background:rgba(8,6,5,.6);backdrop-filter:blur(4px);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.qv{position:fixed;top:12px;right:12px;bottom:12px;width:min(460px,calc(100vw - 24px));z-index:90;border-radius:26px;border:1px solid var(--line2);
+  background:#17130f;transform:translateX(calc(100% + 24px));transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:28px}
+.qv-open .qv{transform:none}.qv-open .qv-bg{opacity:1;pointer-events:auto}
+.qv-top{display:flex;justify-content:space-between;align-items:center}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;font-size:18px}
+.qv-id{display:flex;gap:14px;align-items:center;margin:22px 0 22px}
+.qv-id img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid var(--line2)}
+.qv-id b{display:block;font-size:19px;font-weight:500}
+.qv-id span{color:var(--camel);font-size:14px}
+.qv dl{margin:0;display:grid;gap:0}
+.qv dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);padding-top:14px}
+.qv dd{margin:4px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+.qv dd b{color:var(--ink);font-weight:500}
+.qv dd ul{margin:0;padding-left:18px}
+.qv .ctas{margin-top:20px}
+.qv .btn{flex:1;justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;z-index:100;padding:10px 16px;border-radius:999px;background:var(--ink);color:#14110e;font-size:13.5px;font-weight:500;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.fab{position:fixed;right:22px;bottom:22px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.fab.show{opacity:1;pointer-events:auto;transform:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:60px;gap:40px}.portrait{max-width:420px}
+  .proof{grid-template-columns:repeat(2,1fr)}.proof div{border-left:0;border-top:1px solid var(--line)}.proof div:nth-child(-n+2){border-top:0}.proof div:nth-child(even){border-left:1px solid var(--line)}.proof div:last-child{grid-column:span 2;border-left:0}
+  .b-intro,.b-chart,.b-line,.b-find{grid-column:span 12}.flow{grid-template-columns:1fr 1fr;row-gap:16px}.step:nth-child(3){border-left:0;padding-left:0}
+  .duo,.edu{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}
+  .xp{grid-template-columns:1fr}.role .what{border-top:0;padding-top:0}.role .when{padding-bottom:12px}
+  .links{display:none}.sh{flex-direction:column;align-items:start}
+}
+@media (max-width:560px){.wrap{padding:0 18px}.skills{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.contact{padding:52px 22px}.nav .hide-sm{display:none}.nav .show-sm{display:inline}.honest{flex-direction:column;align-items:start}.flow{grid-template-columns:1fr}.step{border-left:0;padding-left:0}footer{flex-direction:column;gap:8px}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top"><b>V</b>Victor Adegbulugbe</a>
+    <div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+    <button class="btn solid" data-qv><span class="hide-sm">30-second version</span><span class="show-sm">Quick view</span> <kbd class="hide-sm">R</kbd></button>
+  </nav>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <section class="hero" style="padding-top:96px">
+    <div>
+      <span class="status rv"><span class="dot"></span>Open to Data Scientist (Analytics) and Senior Data Analyst roles · DC–Baltimore or remote</span>
+      <h1 class="rv">I turn customer data into <em>revenue decisions.</em></h1>
+      <p class="lede rv"><strong>Data Scientist, Analytics.</strong> 5+ years in SQL, Python and BI, from health-services reporting to churn models and forecasts. I find which customers carry the business, who is about to leave, and what acting on it is worth.</p>
+      <div class="ctas rv">
+        <a class="btn camel" href="#work">See the work
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+        <a class="btn" href="assets/Victor_Adegbulugbe_Resume_Data_Scientist_Analytics.pdf" download>Download resume</a>
+        <a class="btn" href="https://www.linkedin.com/in/adegbulugbe-victor-5672201bb" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+    <figure class="portrait rv" style="margin:0">
+      <img src="assets/victor.jpg" alt="Victor Adegbulugbe in a tan suit and brown tie" width="720" height="720">
+      <span class="name-tag">Bowie, MD · DC–Baltimore</span>
+      <div class="chip">
+        <span class="mono">Latest finding · retail analysis</span>
+        <p><b>26%</b> of customers drive <b>68%</b> of customer revenue.</p>
+      </div>
+    </figure>
+  </section>
+
+  <div class="proof rv" aria-label="Highlights">
+    <div><b>5+</b><span>years in analytics and data science</span></div>
+    <div><b>£9.8M</b><span>retail revenue modeled in SQL and Tableau</span></div>
+    <div><b>75<small style="font-size:22px;color:var(--ink3)">/76</small></b><span>churners caught with 151 calls</span></div>
+    <div><b>0.969</b><span>ROC-AUC, calibrated churn model</span></div>
+    <div><b>88.7%</b><span>coverage of 90% forecast intervals</span></div>
+  </div>
+
+  <!-- CASE STUDY -->
+  <section id="work">
+    <div class="sh rv">
+      <div><span class="mono">Selected work · 01</span><h2>Retail analytics &amp; <em>forecasting</em></h2></div>
+      <p>A year of transactions from a UK online retailer: where the money comes from, who is slipping away, and what to stock next.</p>
+    </div>
+
+    <div class="bento">
+      <article class="card b-intro rv">
+        <span class="mono">Case study · Nov 2026</span>
+        <h3>£871K was sitting with customers nobody was watching.</h3>
+        <p>I cleaned 536,425 invoice lines, modeled KPIs, cohorts and RFM segments in SQL, and built a Tableau dashboard on top. Then I backtested demand forecasts the honest way.</p>
+        <div class="q"><span>Business question →</span> Which customers carry revenue, which are at risk, and how far ahead can we plan stock?</div>
+        <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Tableau</span><span class="tag">LightGBM</span><span class="tag">MLflow</span></div>
+        <div class="row-links">
+          <a class="btn solid" data-repo="retail-analytics-forecasting" target="_blank" rel="noopener">View code ↗</a>
+          <a class="btn" data-tableau target="_blank" rel="noopener" hidden>Tableau dashboard ↗</a>
+        </div>
+      </article>
+
+      <article class="card b-chart rv">
+        <div class="ct">
+          <div><h4>Champions are a quarter of customers and two-thirds of customer revenue</h4><p>Share of customers vs. share of customer revenue (£8.5M with a customer ID), by RFM segment</p></div>
+          <div class="legend"><span><i style="background:var(--blue)"></i>Customers</span><span><i style="background:var(--amber)"></i>Revenue</span></div>
+        </div>
+        <svg class="chart" id="segChart" role="img" aria-label="Bar chart of customer share versus revenue share for six RFM segments"></svg>
+        <details class="data"><summary>View data</summary><table id="segTable"></table></details>
+      </article>
+
+      <article class="card b-line rv">
+        <div class="ct">
+          <div><h4>Revenue doubled from August to the November peak</h4><p>Net revenue by month, £K · Dec 2011 is a partial month</p></div>
+        </div>
+        <svg class="chart" id="revChart" role="img" aria-label="Line chart of monthly net revenue from December 2010 to December 2011"></svg>
+        <details class="data"><summary>View data</summary><table id="revTable"></table></details>
+      </article>
+
+      <article class="card b-find rv">
+        <span class="mono">What I found</span>
+        <ol class="findings">
+          <li><span><b>652 at-risk customers hold £871K.</b> Median 129 days since last order. A win-back list, not a mystery.</span></li>
+          <li><span><b>Only 21% of new customers return the next month.</b> The first 30 days are where retention is won.</span></li>
+          <li><span><b>November: 1,337 of 1,660 buyers were returning customers.</b> The peak runs on loyalty, not acquisition.</span></li>
+          <li><span><b>Top 20% of products make 78% of revenue.</b> Stock planning should start there.</span></li>
+        </ol>
+      </article>
+
+      <article class="card flow rv" aria-label="How the project was built">
+        <div class="step"><span class="mono">01 · Clean</span><b>536,425 invoice lines</b><span>Validated codes, prices and returns; logged every rule.</span></div>
+        <div class="step"><span class="mono">02 · Model</span><b>SQL KPIs, cohorts, RFM</b><span>Window functions for retention and segment scoring.</span></div>
+        <div class="step"><span class="mono">03 · Show</span><b>Tableau dashboard</b><span>Revenue and customer health for a weekly review.</span></div>
+        <div class="step"><span class="mono">04 · Forecast</span><b>Rolling-origin backtest</b><span>168 holdout forecasts with 90% intervals.</span></div>
+      </article>
+
+      <article class="card honest rv">
+        <span class="badge">Honest result</span>
+        <p><b>A simple 8-week seasonal average beat LightGBM</b> on the holdout (WAPE 78.8% vs. 84.5%), so I recommended the simpler model. Its 90% intervals covered 88.7% of outcomes.</p>
+      </article>
+    </div>
+
+    <!-- OTHER PROJECTS -->
+    <div class="sh rv" style="margin-top:90px">
+      <div><span class="mono">Selected work · 02–03</span><h2>Churn, <em>priced in dollars</em></h2></div>
+      <p>Two churn models built end to end: SQL features, calibrated models, an API and a dashboard. Judged on who to contact, not on accuracy.</p>
+    </div>
+    <div class="duo">
+      <article class="card proj rv">
+        <span class="mono">Customer Churn Retention · Nov 2026</span>
+        <h3>75 of 76 churners caught with 151 calls.</h3>
+        <p>Who to call in a retention campaign, and whether the campaign pays for itself. The contact threshold is set by cost, not by 0.5.</p>
+        <div class="kpis">
+          <div class="kpi"><b>0.969</b><span>ROC-AUC on 485 held-out customers</span></div>
+          <div class="kpi"><b>5.5×</b><span>top-decile lift</span></div>
+          <div class="kpi"><b>$1,948</b><span>simulated net per campaign</span></div>
+        </div>
+        <div class="ct"><div><h4>Churn rate by customer segment</h4><p>3,150 telecom customers · descriptive, not causal</p></div></div>
+        <svg class="chart" id="churnChart" role="img" aria-label="Bar chart of churn rate by segment: champions 4.0%, steady 10.6%, mixed 21.5%, dormant 31.9%"></svg>
+        <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">scikit-learn</span><span class="tag">FastAPI</span><span class="tag">MLflow</span></div>
+        <div class="row-links"><a class="btn" data-repo="customer-churn-retention" target="_blank" rel="noopener">View code ↗</a></div>
+      </article>
+
+      <article class="card proj rv">
+        <span class="mono">RideWise Rider Churn · Nov 2026</span>
+        <h3>Occasional riders churn at 4× the rate of frequent ones.</h3>
+        <p>Which riders stop in the next 30 days. RFM features with month-based validation, so the model never sees the future.</p>
+        <div class="kpis">
+          <div class="kpi"><b>0.756</b><span>ROC-AUC on 2,877 held-out riders</span></div>
+          <div class="kpi"><b>29.2%</b><span>churn, occasional riders</span></div>
+          <div class="kpi"><b>7.4%</b><span>churn, frequent riders</span></div>
+        </div>
+        <div class="ct"><div><h4>Simple and calibrated won</h4><p>ROC-AUC by model, October 2025 holdout</p></div></div>
+        <svg class="chart" id="rideChart" role="img" aria-label="Bar chart of ROC-AUC: prior baseline 0.500, gradient boosting 0.743, logistic plus calibration 0.756"></svg>
+        <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">FastAPI</span><span class="tag">MLflow</span></div>
+        <div class="row-links"><a class="btn" data-repo="rider-churn-prediction" target="_blank" rel="noopener">View code ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sh rv">
+      <div><span class="mono">Experience</span><h2>From analyst to <em>data scientist</em></h2></div>
+      <p>SQL and reporting first, machine learning when it earns its place.</p>
+    </div>
+    <div class="xp">
+      <div class="role rv">
+        <div class="when"><b>2024 – Present</b><span>United Kingdom · remote</span></div>
+        <div class="what">
+          <h3>Data Science Consultant</h3><div class="org">Amdari Inc.</div>
+          <ul>
+            <li>Improved demand-forecasting accuracy by <b>20%</b> with predictive models that replaced the existing approach.</li>
+            <li>Cut data-processing time by <b>50%</b> by automating ETL workflows end to end.</li>
+            <li>Built customer segmentation models that shaped retention strategies for at-risk groups.</li>
+            <li>Made models production-ready with MLflow tracking and Docker-based deployment.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role rv">
+        <div class="when"><b>2021 – 2024</b><span>Washington, DC</span></div>
+        <div class="what">
+          <h3>Data Analyst</h3><div class="org">MBI Health Services</div>
+          <ul>
+            <li>Identified behavioral trends across <b>80,000+</b> individuals by analyzing program data with SQL.</li>
+            <li>Replaced manual data pulls with SQL queries and automated pipelines.</li>
+            <li>Built the executive dashboards and reports managers ran programs on, in Excel and Power BI.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sh rv">
+      <div><span class="mono">Toolkit</span><h2>What I <em>work with</em></h2></div>
+      <p>Only what I can show in the projects above.</p>
+    </div>
+    <div class="skills">
+      <div class="card sk rv"><span class="mono">01</span><h4>Languages &amp; data</h4><ul><li>SQL</li><li>PostgreSQL</li><li>Python</li><li>pandas</li><li>NumPy</li></ul></div>
+      <div class="card sk rv"><span class="mono">02</span><h4>Analytics</h4><ul><li>Cohort &amp; retention</li><li>RFM segmentation</li><li>KPI design</li><li>Statistics</li></ul></div>
+      <div class="card sk rv"><span class="mono">03</span><h4>Machine learning</h4><ul><li>scikit-learn</li><li>LightGBM</li><li>Classification</li><li>Forecasting</li></ul></div>
+      <div class="card sk rv"><span class="mono">04</span><h4>BI &amp; delivery</h4><ul><li>Tableau</li><li>Power BI</li><li>Excel</li><li>MLflow</li><li>Docker</li><li>Git</li></ul></div>
+    </div>
+    <div class="edu">
+      <div class="card rv"><span class="mono">Education</span><b>B.Sc. (Ed.), Economics &amp; Statistics</b><span>University of Benin, Nigeria</span></div>
+      <div class="card rv"><span class="mono">Education</span><b>NCE, Computer Science &amp; Economics</b><span>Adeyemi College of Education, Nigeria</span></div>
+      <div class="card rv"><span class="mono">Certifications</span><b>CompTIA Security+</b><span>Full Stack Data Science</span></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact rv" id="contact">
+    <span class="mono">Contact</span>
+    <h2>Let’s talk about <em>your data.</em></h2>
+    <p>If your team needs someone who can write the SQL, build the model and explain it to the people who decide, I’d like to hear from you.</p>
+    <div class="ctas">
+      <button class="btn camel" data-copy="oscavicsonn@gmail.com">Copy email</button>
+      <a class="btn" href="mailto:oscavicsonn@gmail.com">oscavicsonn@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/adegbulugbe-victor-5672201bb" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/oscavicsonn" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<footer class="wrap"><span>© 2026 Victor Adegbulugbe</span><span>Data Scientist, Analytics · DC–Baltimore</span></footer>
+
+<button class="btn camel fab" data-qv aria-label="Open the 30-second version">⚡ 30-second version</button>
+
+<!-- QUICK VIEW -->
+<div class="qv-bg" data-close></div>
+<aside class="qv" role="dialog" aria-modal="true" aria-label="Recruiter quick view" tabindex="-1">
+  <div class="qv-top"><span class="mono">For recruiters · 30 seconds</span><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="qv-id"><img src="assets/victor.jpg" alt=""><div><b>Victor Adegbulugbe</b><span>Data Scientist, Analytics</span></div></div>
+  <dl>
+    <dt>Looking for</dt><dd><b>Data Scientist (Analytics)</b>, Product Data Scientist, <b>Senior Data Analyst</b></dd>
+    <dt>Location</dt><dd>Bowie, MD · DC–Baltimore on-site or hybrid · remote</dd>
+    <dt>Experience</dt><dd><b>5+ years.</b> Data Science Consultant, Amdari (2024–now) · Data Analyst, MBI Health Services (2021–2024)</dd>
+    <dt>Strongest proof</dt><dd><ul>
+      <li>Forecast accuracy <b>+20%</b>, data processing <b>−50%</b> (Amdari)</li>
+      <li>Retail: <b>26%</b> of customers → <b>68%</b> of customer revenue; £871K at risk</li>
+      <li>Churn model caught <b>75 of 76</b> churners with 151 calls (AUC 0.969)</li></ul></dd>
+    <dt>Core stack</dt><dd>SQL · Python · Tableau · Power BI · Excel · scikit-learn · LightGBM · MLflow</dd>
+    <dt>Education</dt><dd>B.Sc. Economics &amp; Statistics · CompTIA Security+</dd>
+  </dl>
+  <div class="ctas">
+    <a class="btn solid" href="assets/Victor_Adegbulugbe_Resume_Data_Scientist_Analytics.pdf" download>Resume · Data Scientist</a>
+    <a class="btn" href="assets/Victor_Adegbulugbe_Resume_Senior_Data_Analyst.pdf" download>Resume · Senior Analyst</a>
+    <button class="btn camel" data-copy="oscavicsonn@gmail.com">Copy email</button>
+    <a class="btn" href="https://www.linkedin.com/in/adegbulugbe-victor-5672201bb" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</aside>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---- Settings: change these when the repos move or the dashboard is live ---- */
+const REPO_BASE = 'https://github.com/MohBuilds/';   // later: 'https://github.com/oscavicsonn/'
+const TABLEAU_URL = '';                               // paste the Tableau Public link here to show the button
+
+document.querySelectorAll('[data-repo]').forEach(a => a.href = REPO_BASE + a.dataset.repo);
+if (TABLEAU_URL) document.querySelectorAll('[data-tableau]').forEach(a => { a.href = TABLEAU_URL; a.hidden = false; });
+
+/* ---- floating quick-view button appears after the hero ---- */
+const fab = document.querySelector('.fab');
+addEventListener('scroll', () => fab.classList.toggle('show', scrollY > 700), {passive: true});
+
+/* ---- reveal ---- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (el.closest('.hero') ? i * 70 : 0) + 'ms'; io.observe(el); });
+
+/* ---- quick view ---- */
+const body = document.body, qv = document.querySelector('.qv');
+let lastFocus;
+function openQV(){ lastFocus = document.activeElement; body.classList.add('qv-open'); qv.focus(); }
+function closeQV(){ body.classList.remove('qv-open'); lastFocus && lastFocus.focus(); }
+document.querySelectorAll('[data-qv]').forEach(b => b.addEventListener('click', openQV));
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeQV));
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeQV();
+  if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey && !/input|textarea/i.test(e.target.tagName)) body.classList.contains('qv-open') ? closeQV() : openQV();
+});
+const toast = document.getElementById('toast');
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); toast.textContent = 'Email copied'; }
+  catch { toast.textContent = b.dataset.copy; }
+  toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1800);
+}));
+
+/* ---- charts ---- */
+const NS = 'http://www.w3.org/2000/svg', AMBER = '#C98A3E', BLUE = '#4F86D9', MUTED = '#5a514a';
+const tip = document.getElementById('tip');
+function el(tag, attrs, parent, text){ const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; parent && parent.appendChild(n); return n; }
+function showTip(e, html){ tip.innerHTML = html; tip.classList.add('on'); const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 10), y = e.clientY - tip.offsetHeight - 12; tip.style.left = x + 'px'; tip.style.top = (y < 8 ? e.clientY + 16 : y) + 'px'; }
+function hideTip(){ tip.classList.remove('on'); }
+function bar(x, y, w, h, r, fill, parent){ // rounded data-end on the right
+  r = Math.min(r, w, h / 2);
+  return el('path', {d:`M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`, fill}, parent);
+}
+function vbar(x, y, w, h, r, fill, parent){ // rounded top
+  r = Math.min(r, h, w / 2);
+  return el('path', {d:`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`, fill}, parent);
+}
+const pct = v => (v * 100).toFixed(1) + '%';
+
+const W0 = id => Math.max(300, Math.round(document.getElementById(id).getBoundingClientRect().width) || 640);
+// 1. Segments: customer share vs revenue share
+function drawSeg(){
+  const d = [['Champions',1115,.2573,.685],['Loyal',832,.192,.1413],['At risk',652,.1505,.1023],['Hibernating',1082,.2497,.0446],['Needs attention',342,.0789,.0157],['New & promising',310,.0715,.011]];
+  const svg = document.getElementById('segChart'); svg.innerHTML = ''; const W = W0('segChart'), L = 118, R = 46, rowH = 52, bh = 16, H = d.length * rowH + 8;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const sx = v => v / .7 * (W - L - R);
+  [0, .2, .4, .6].forEach(t => { el('line', {x1:L+sx(t), x2:L+sx(t), y1:0, y2:H-4, class:'grid'}, svg); el('text', {x:L+sx(t), y:H+10, 'text-anchor':'middle'}, svg, (t*100)+'%'); });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H+14}`);
+  d.forEach(([name, n, cs, rs], i) => {
+    const y = i * rowH + 6, g = el('g', {}, svg);
+    el('text', {x:L-12, y:y+bh+4, 'text-anchor':'end', class:'lbl'}, g, name);
+    bar(L, y, Math.max(sx(cs), 2), bh, 4, BLUE, g);
+    bar(L, y + bh + 2, Math.max(sx(rs), 2), bh, 4, AMBER, g);
+    el('text', {x:L+sx(cs)+6, y:y+bh-2, class:'val'}, g, pct(cs));
+    el('text', {x:L+sx(rs)+6, y:y+2*bh, class:'val'}, g, pct(rs));
+    const hit = el('rect', {x:0, y:y-6, width:W, height:rowH, class:'hit'}, g);
+    hit.addEventListener('mousemove', e => showTip(e, `<span class="mono">${name}</span><i style="background:${BLUE}"></i>${n.toLocaleString()} customers · ${pct(cs)}<br><i style="background:${AMBER}"></i>${pct(rs)} of revenue`));
+    hit.addEventListener('mouseleave', hideTip);
+  });
+  if (document.getElementById('segTable').innerHTML) return;
+  document.getElementById('segTable').innerHTML = '<tr><th>Segment</th><th>Customers</th><th>Customer share</th><th>Revenue share</th></tr>' + d.map(r => `<tr><td>${r[0]}</td><td>${r[1].toLocaleString()}</td><td>${pct(r[2])}</td><td>${pct(r[3])}</td></tr>`).join('');
+}
+
+// 2. Monthly net revenue
+function drawRev(){
+  const d = [['Dec 10',760.3],['Jan 11',580.4],['Feb 11',500.5],['Mar 11',680.5],['Apr 11',482.9],['May 11',732.2],['Jun 11',725.0],['Jul 11',677.9],['Aug 11',702.6],['Sep 11',1013.4],['Oct 11',1062.7],['Nov 11',1432.7],['Dec 11*',441.4]];
+  const svg = document.getElementById('revChart'); svg.innerHTML = ''; const W = W0('revChart'), H = W < 500 ? 230 : 300, L = 40, R = 14, T = 16, B = 26;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const x = i => L + i * (W - L - R) / (d.length - 1), y = v => T + (1 - v / 1600) * (H - T - B);
+  [0, 400, 800, 1200, 1600].forEach(t => { el('line', {x1:L, x2:W-R, y1:y(t), y2:y(t), class:'grid'}, svg); el('text', {x:L-8, y:y(t)+4, 'text-anchor':'end'}, svg, t ? '£' + (t/1000).toFixed(1) + 'M' : '0'); });
+  const every = W < 500 ? 3 : 2;
+  d.forEach((p, i) => { if (i % every === 0 || i === d.length - 1) el('text', {x:x(i), y:H-6, 'text-anchor':'middle'}, svg, p[0]); });
+  const defs = el('defs', {}, svg), gr = el('linearGradient', {id:'ga', x1:0, x2:0, y1:0, y2:1}, defs);
+  el('stop', {offset:0, 'stop-color':AMBER, 'stop-opacity':.28}, gr); el('stop', {offset:1, 'stop-color':AMBER, 'stop-opacity':0}, gr);
+  const full = d.slice(0, 12), pts = full.map((p, i) => `${x(i)},${y(p[1])}`).join(' L');
+  el('path', {d:`M${x(0)},${y(0)} L${pts} L${x(11)},${y(0)}Z`, fill:'url(#ga)'}, svg);
+  el('path', {d:`M${pts}`, fill:'none', stroke:AMBER, 'stroke-width':2, 'stroke-linejoin':'round'}, svg);
+  el('path', {d:`M${x(11)},${y(d[11][1])} L${x(12)},${y(d[12][1])}`, fill:'none', stroke:AMBER, 'stroke-width':2, 'stroke-dasharray':'4 4', opacity:.6}, svg);
+  el('circle', {cx:x(11), cy:y(d[11][1]), r:5, fill:AMBER, stroke:'#1d1914', 'stroke-width':2}, svg);
+  el('text', {x:x(11)-8, y:y(d[11][1])-2, 'text-anchor':'end', class:'val'}, svg, 'Peak £1.43M');
+  const cross = el('line', {y1:T, y2:H-B, stroke:'rgba(243,237,230,.25)', 'stroke-width':1, opacity:0}, svg);
+  const dot = el('circle', {r:5, fill:AMBER, stroke:'#1d1914', 'stroke-width':2, opacity:0}, svg);
+  const hit = el('rect', {x:L, y:T, width:W-L-R, height:H-T-B, class:'hit'}, svg);
+  hit.addEventListener('mousemove', e => {
+    const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(d.length - 1, Math.round((vx - L) / ((W - L - R) / (d.length - 1)))));
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('opacity', 1);
+    dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(d[i][1])); dot.setAttribute('opacity', 1);
+    showTip(e, `<span class="mono">${d[i][0].replace('*','')}${i === 12 ? ' · partial' : ''}</span>£${d[i][1].toLocaleString(undefined,{minimumFractionDigits:1})}K net revenue`);
+  });
+  hit.addEventListener('mouseleave', () => { hideTip(); cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); });
+  if (document.getElementById('revTable').innerHTML) return;
+  document.getElementById('revTable').innerHTML = '<tr><th>Month</th><th>Net revenue (£K)</th></tr>' + d.map(r => `<tr><td>${r[0]}</td><td>${r[1].toFixed(1)}</td></tr>`).join('');
+}
+
+// 3 & 4. Simple vertical bars with one highlighted
+function columns(id, d, fmt, max, hi, tipText){
+  const svg = document.getElementById(id); svg.innerHTML = ''; const W = W0(id), H = 170, T = 22, B = 24, gap = 22;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const bw = (W - gap * (d.length - 1)) / d.length, y = v => T + (1 - v / max) * (H - T - B);
+  el('line', {x1:0, x2:W, y1:H-B, y2:H-B, stroke:'rgba(243,237,230,.18)'}, svg);
+  d.forEach(([k, v], i) => {
+    const x0 = i * (bw + gap), g = el('g', {}, svg);
+    vbar(x0, y(v), bw, H - B - y(v), 4, i === hi ? AMBER : MUTED, g);
+    el('text', {x:x0 + bw/2, y:y(v) - 7, 'text-anchor':'middle', class:'val'}, g, fmt(v));
+    el('text', {x:x0 + bw/2, y:H - 6, 'text-anchor':'middle', class:'lbl'}, g, k);
+    const hit = el('rect', {x:x0 - gap/2, y:0, width:bw + gap, height:H, class:'hit'}, g);
+    hit.addEventListener('mousemove', e => showTip(e, tipText(k, v)));
+    hit.addEventListener('mouseleave', hideTip);
+  });
+}
+function drawCols(){
+columns('churnChart', [['Champions',.040],['Steady',.106],['Mixed',.215],['Dormant',.319]], pct, .36, 3,
+  (k, v) => `<span class="mono">${k}</span>${pct(v)} churned`);
+columns('rideChart', [['Prior baseline',.500],['Gradient boosting',.743],['Logistic + calib.',.756]], v => v.toFixed(3), 1, 2,
+  (k, v) => `<span class="mono">${k}</span>ROC-AUC ${v.toFixed(3)}`);
+}
+function drawAll(){ drawSeg(); drawRev(); drawCols(); }
+drawAll();
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawAll, 150); });
+</script>
+</body>
+</html>

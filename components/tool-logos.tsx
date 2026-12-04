@@ -1,0 +1,3 @@
+import { Database } from 'lucide-react';
+const brands: Record<string,string> = {Python:'python',PostgreSQL:'postgresql',pandas:'pandas',NumPy:'numpy','scikit-learn':'scikitlearn',FastAPI:'fastapi',MLflow:'mlflow',Docker:'docker',Git:'git',Tableau:'tableau','Power BI':'powerbi',Excel:'microsoftexcel'};
+export function ToolLogos({ tools }: {tools:string[]}) { return <div className="tool-logos">{tools.map(tool=><span className="tool-label" key={tool}>{brands[tool] ? <img src={`/tools/${brands[tool]}.svg`} width="18" height="18" alt="" aria-hidden="true"/> : tool === 'SQL' ? <Database size={18} aria-hidden="true"/> : null}{tool}</span>)}</div>; }
